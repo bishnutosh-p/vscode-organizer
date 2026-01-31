@@ -1,0 +1,119 @@
+{
+  "name": "vscode-organizer",
+  "displayName": "vscode organizer",
+  "description": "VSCode Organizer is a developer-centric productivity extension that provides a unified dashboard inside Visual Studio Code.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "*",
+    "onCommand:vscodeOrganizer.openDashboard"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "VSCode Organizer",
+      "properties": {
+        "vscodeOrganizer.showSeconds": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show seconds in the clock"
+        },
+        "vscodeOrganizer.use24HourFormat": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use 24-hour time format"
+        },
+        "vscodeOrganizer.showDate": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show date in the status bar"
+        },
+        "vscodeOrganizer.dateFormat": {
+          "type": "string",
+          "default": "short",
+          "enum": ["short", "numeric", "long", "iso"],
+          "enumDescriptions": [
+            "Short format (e.g., 10 Jan 2026)",
+            "Numeric format (e.g., 01/10/2026)",
+            "Long format (e.g., Fri, 10 January 2026)",
+            "ISO format (e.g., 2026-01-10)"
+          ],
+          "description": "Date format style"
+        },
+        "vscodeOrganizer.separator": {
+          "type": "string",
+          "default": "|",
+          "description": "Separator between date and time"
+        },
+        "vscodeOrganizer.showCpuUsage": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show CPU usage in status bar"
+        },
+        "vscodeOrganizer.showMemoryUsage": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show memory usage in status bar"
+        },
+        "vscodeOrganizer.pomodoroWorkDuration": {
+          "type": "number",
+          "default": 25,
+          "description": "Pomodoro work session duration in minutes"
+        },
+        "vscodeOrganizer.pomodoroBreakDuration": {
+          "type": "number",
+          "default": 5,
+          "description": "Pomodoro break duration in minutes"
+        },
+        "vscodeOrganizer.showTimerNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show notifications when timers complete"
+        },
+        "vscodeOrganizer.autoStartSession": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start session tracking on extension activation"
+        },
+        "vscodeOrganizer.useWorkspaceTaskStorage": {
+          "type": "boolean",
+          "default": false,
+          "description": "Store tasks per workspace instead of globally"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "vscode-organizer.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "vscodeOrganizer.openDashboard",
+        "title": "VSCode Organizer: Open Dashboard"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.52.0",
+    "eslint": "^9.39.2",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
